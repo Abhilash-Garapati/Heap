@@ -1,0 +1,24 @@
+class Solution 
+{
+    public void nearlySorted(int[] arr, int k)
+    {
+        // code here
+        PriorityQueue <Integer> pq = new PriorityQueue<>();
+        int i = 0;
+        while(i<k+1)
+        {
+            pq.add(arr[i]);
+            i++;
+        }
+        int index = 0;
+        for(int j = i;j<arr.length;j++)
+        {
+            arr[index++] = pq.poll();
+            pq.add(arr[j]);
+        }
+        while(!pq.isEmpty())
+        {
+            arr[index++] = pq.poll();
+        }
+    }
+}
